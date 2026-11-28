@@ -2,7 +2,7 @@ package com.epg.solution.models.entities;
 
 import org.springframework.data.annotation.CreatedDate;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.Instant;
 
 @Entity
