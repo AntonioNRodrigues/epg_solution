@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -30,6 +31,7 @@ public class ProgramService {
         this.programRepository = programRepo;
     }
 
+    @Transactional
     public ProgramDto createProgram(ProgramDto dto) {
         Optional<Channel> channel = channelRepository.findById(dto.getChannelId());
         if (channel.isPresent()) {
@@ -52,12 +54,14 @@ public class ProgramService {
         return program.map(programConverter::entityToDto).orElse(null);
     }
 
+    @Transactional
     public Boolean deleteProgram(Long id) {
         Optional<Program> program = programRepository.findById(id);
         program.ifPresent(programRepository::delete);
         return program.isPresent();
     }
 
+    @Transactional
     public ProgramDto updateProgram(Long id, ProgramDto programDto) {
         Optional<Program> program = programRepository.findById(id);
         if (program.isPresent()) {
